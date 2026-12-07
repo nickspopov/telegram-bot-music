@@ -90,6 +90,8 @@ def build_application(settings: Settings) -> Application:
 
 def run_bot(settings: Settings) -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    # httpx logs full request URLs at INFO, and Telegram URLs contain the bot token
+    logging.getLogger("httpx").setLevel(logging.WARNING)
     LOGGER.info("Starting bot with allowed_user_ids=%s", sorted(settings.allowed_user_ids))
     app = build_application(settings)
     app.run_polling(allowed_updates=Update.ALL_TYPES)
